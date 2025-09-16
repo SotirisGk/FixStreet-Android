@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings screen layout.
+
+  Structure (RelativeLayout):
+  - Header bar (ConstraintLayout) with logo, centered title, and back icon.
+  - Divider under header.
+  - ScrollView content area above a sticky Logout button:
+      * Theme section (System / Light / Dark radios)
+      * Account actions (Change Name, Change Password)
+      * Save button for non-theme prefs (e.g., severity if present)
+  - Sticky Logout MaterialButton anchored to bottom.
+
+  Notes:
+  - Theme colors are taken from Material attributes to support light/dark modes.
+  - Title is width-constrained between logo and back button to avoid overlap.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Header Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="?attr/colorSurface"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- App logo -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/main_logo"
+            android:contentDescription="@string/logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Screen title constrained between logo and back icon -->
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/settings"
+            android:textSize="18sp"
+            android:fontFamily="@font/ibmplexmono"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintStart_toEndOf="@id/logoImage"
+            app:layout_constraintEnd_toStartOf="@id/backIcon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Back icon -->
+        <ImageButton
+            android:id="@+id/backIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back_"
+            app:tint="?attr/colorOnSurface"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Hairline divider under header -->
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/headerBar"
+        android:background="?attr/colorOutlineVariant" />
+
+    <!-- Scrollable content (sits above sticky logout) -->
+    <ScrollView
+        android:id="@+id/contentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerDivider"
+        android:layout_above="@id/btnLogout"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Theme section -->
+            <TextView
+                android:text="@string/theme_title"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:fontFamily="@font/ibmplexmono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <RadioGroup
+                android:id="@+id/rgTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <RadioButton
+                    android:id="@+id/rbThemeSystem"
+                    android:text="@string/system_theme"
+                    android:textColor="?attr/colorOnSurface"
+                    app:buttonTint="@color/brand_on_primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:id="@+id/rbThemeLight"
+                    android:text="@string/light_theme"
+                    android:textColor="?attr/colorOnSurface"
+                    app:buttonTint="@color/brand_on_primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <RadioButton
+                    android:id="@+id/rbThemeDark"
+                    android:text="@string/dark_theme"
+                    android:textColor="?attr/colorOnSurface"
+                    app:buttonTint="@color/brand_on_primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </RadioGroup>
+
+            <View android:layout_width="match_parent" android:layout_height="15dp"/>
+
+            <!-- Account section -->
+            <TextView
+                android:text="@string/account"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:fontFamily="@font/ibmplexmono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <!-- Change Name (neutral) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChangeName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/name_change"
+                app:cornerRadius="28dp"
+                app:backgroundTint="@color/btnNeutral"
+                android:textColor="@color/onBtnNeutral" />
+
+            <!-- Change Password (neutral) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnChangePass"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/password_change"
+                app:cornerRadius="28dp"
+                app:backgroundTint="@color/btnNeutral"
+                android:textColor="@color/onBtnNeutral" />
+
+            <!-- Save (primary) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/save"
+                app:cornerRadius="28dp"
+                app:backgroundTint="?attr/colorPrimary"
+                android:textColor="?attr/colorOnPrimary" />
+
+            <!-- Spacer before sticky logout -->
+            <View android:layout_width="match_parent" android:layout_height="24dp"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Sticky Logout button at the bottom -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:text="@string/logout"
+        app:cornerRadius="28dp"
+        app:backgroundTint="@color/btnDanger"
+        android:textColor="@color/onBtnDanger" />
+</RelativeLayout>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Report Detail screen layout.
+
+  Structure:
+  - Top app bar (MaterialToolbar) + thin divider.
+  - Scrollable content area:
+    * Photo card with the report image.
+    * Title.
+    * ChipGroup with Severity + Status chips.
+    * Description.
+    * Address row (icon + text).
+    * Time row (icon + text).
+    * "Open in Maps" MaterialButton.
+
+  Notes:
+  - Colors and typography are theme-aware via Material attributes.
+  - Photo card uses a placeholder drawable and centerCrop scaling.
+  - Chip labels are set/updated from the activity code.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurface"
+        app:titleTextColor="?attr/colorOnSurface"
+        app:navigationIconTint="?attr/colorOnSurface" />
+
+    <!-- Hairline divider under header -->
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/colorOutlineVariant" />
+
+    <!-- Scrollable body -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Photo card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/photoCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardUseCompatPadding="true"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="0dp"
+                app:cardBackgroundColor="?attr/colorSurface">
+
+                <ImageView
+                    android:id="@+id/ivPhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:scaleType="centerCrop"
+                    android:background="?attr/colorSurfaceVariant"
+                    android:contentDescription="@string/image_section"
+                    android:src="@drawable/ic_photo_48" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:textColor="?attr/colorOnSurface" />
+
+            <!-- Chips row: severity + status -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                app:singleLine="true"
+                app:singleSelection="false">
+
+                <!-- Severity chip (text/background set in code) -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipSeverity"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Severity"
+                    android:textColor="@color/brand_on_primary"
+                    app:chipStrokeWidth="0dp"
+                    app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                    tools:ignore="HardcodedText" />
+
+                <!-- Status chip (text/background set in code) -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipStatus"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Status"
+                    android:textColor="@color/brand_on_primary"
+                    app:chipStrokeWidth="0dp"
+                    app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                    tools:ignore="HardcodedText" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Description -->
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface" />
+
+            <!-- Address row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_place_24"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:contentDescription="@string/address" />
+
+                <TextView
+                    android:id="@+id/tvAddress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:textSize="15sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:includeFontPadding="false"
+                    android:text="@string/address_loading" />
+            </LinearLayout>
+
+            <!-- Time row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_schedule_24"
+                    app:tint="?attr/colorOnSurfaceVariant"
+                    android:contentDescription="@string/time" />
+
+                <TextView
+                    android:id="@+id/tvTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:textSize="15sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <!-- Action: open coordinates in a maps app -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenMap"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/detail_open_map"
+                android:elevation="2dp"
+                app:icon="@drawable/ic_place_24"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:cornerRadius="28dp"
+                app:backgroundTint="?attr/colorPrimary"
+                app:iconTint="?attr/colorOnPrimary"
+                android:textColor="?attr/colorOnPrimary"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

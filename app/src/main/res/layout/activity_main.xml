@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Main screen layout.
+
+  Structure (RelativeLayout):
+  - Header bar (ConstraintLayout) with logo, app title, and settings icon.
+  - Divider under header.
+  - Greeting text centered below header.
+  - Map container (FrameLayout) to host SupportMapFragment via FragmentTransaction.
+  - "Nearby issues" title.
+  - RecyclerView for reports (positioned above a bottom spacer so it won't hide behind FABs).
+  - Two Extended FABs: "New Report" (left) and "My Reports" (right).
+
+  Notes:
+  - Uses Material color attributes for theme-aware colors.
+  - RecyclerView has nestedScrollingDisabled so it plays nicely inside scrollable parents (here, content is free-height).
+  - fabSafeArea is an invisible spacer to reserve room under the list for FABs.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Header Bar with logo/title/settings -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="?attr/colorSurface"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- App logo -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/main_logo"
+            android:contentDescription="@string/logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- App title -->
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/fix_street"
+            android:textSize="18sp"
+            android:fontFamily="@font/ibmplexmono"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/logoImage"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Settings (gear) icon button -->
+        <ImageButton
+            android:id="@+id/settingsIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/settings"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_settings_24"
+            app:tint="?attr/colorOnSurface"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Hairline divider under header -->
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/headerBar"
+        android:background="?attr/colorOutlineVariant" />
+
+    <!-- Greeting text (centered) -->
+    <TextView
+        android:id="@+id/greetingText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/headerDivider"
+        android:layout_marginTop="16dp"
+        android:layout_centerHorizontal="true"
+        android:text="@string/hello_username"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface"
+        android:fontFamily="@font/ibmplexmono" />
+
+    <!-- Map container; will be replaced with a SupportMapFragment in code -->
+    <FrameLayout
+        android:id="@+id/mapContainer"
+        android:layout_below="@id/greetingText"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/colorSurfaceVariant" />
+
+    <!-- "Nearby issues" section title -->
+    <TextView
+        android:id="@+id/nearbyTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/mapContainer"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp"
+        android:text="@string/nearby_issues"
+        android:textSize="16sp"
+        android:textColor="?attr/colorOnSurface"
+        android:fontFamily="@font/ibmplexmono" />
+
+    <!-- Spacer to keep the list clear of the bottom FABs -->
+    <View
+        android:id="@+id/fabSafeArea"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:layout_alignParentBottom="true"
+        android:visibility="invisible" />
+
+    <!-- Reports list -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/reportsRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/nearbyTitle"
+        android:layout_above="@id/fabSafeArea"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:padding="8dp"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never" />
+
+    <!-- Extended FAB: Create a new report -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabNewReport"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="20dp"
+        android:text="@string/new_report"
+        android:textColor="?attr/colorOnPrimary"
+        app:icon="@drawable/ic_add_24"
+        app:iconTint="?attr/colorOnPrimary"
+        app:backgroundTint="?attr/colorPrimary" />
+
+    <!-- Extended FAB: Navigate to user's reports -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabMyReports"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="20dp"
+        android:text="@string/my_reports"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        app:icon="@drawable/ic_list_24"
+        app:iconTint="?attr/colorOnSecondaryContainer"
+        app:backgroundTint="?attr/colorSecondaryContainer" />
+
+</RelativeLayout>

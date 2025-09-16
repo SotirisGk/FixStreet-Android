@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions (no duplicates).
+         ACCESS_FINE/COARSE_LOCATION: for user location on the map.
+         CAMERA: for taking photos from within the app.
+         READ_EXTERNAL_STORAGE: to read images/files from gallery (runtime permission also required).
+         POST_NOTIFICATIONS: required on Android 13+ to show notifications (also runtime). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Optional: camera hardware is not strictly required for installation.
+         The app can still be installed on devices without a camera. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:name=".FixStreetApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FixStreet"
+        tools:targetApi="31">
+
+        <!-- Google Maps API Key.
+             NOTE: avoid committing real keys to public repos. Consider moving to @string/google_maps_key. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyAW8jekOQUFLd4o2mh8_4HdVAtgPydC0o8" />
+
+        <!-- FileProvider for sharing files (e.g., camera photos) with other apps via content:// URIs.
+             - authorities must match the provider authority used in code.
+             - @xml/file_paths defines allowed directories for file sharing. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.fixstreet.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Launcher Activity: entry point shown on the launcher/home screen. -->
+        <activity
+            android:name=".WelcomeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Other Activities: internal screens without intent-filters; exported=false by default for safety. -->
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".SubmitActivity" android:exported="false" />
+        <activity android:name=".ForgotPasswordActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".MyReportsActivity" android:exported="false"/>
+
+        <!-- Detail Activity:
+             - parentActivityName enables "Up" navigation to MainActivity.
+             - The PARENT_ACTIVITY meta-data ensures compatibility with older support libraries.
+             - Useful for building proper back stack when opening from a notification deep link. -->
+        <activity
+            android:name=".ReportDetailActivity"
+            android:parentActivityName=".MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+
+    </application>
+</manifest>

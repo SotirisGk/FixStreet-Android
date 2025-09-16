@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Single report list item.
+
+  Structure:
+  - Root LinearLayout (clickable, ripple via foreground)
+    * Title TextView (bold)
+    * Subtitle TextView (multi-line, ellipsized)
+
+  Notes:
+  - Uses a custom background shape: @drawable/report_item_background.
+  - Elevation + outline colors for subtle card-like look.
+  - Keep text colors and sample text as provided.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:elevation="2dp"
+    android:layout_gravity="center"
+    android:backgroundTintMode="src_in"
+    android:clipToOutline="true"
+    android:layout_marginStart="2dp"
+    android:layout_marginEnd="2dp"
+    android:outlineAmbientShadowColor="#000000"
+    android:outlineSpotShadowColor="#000000"
+    android:backgroundTint="#FFFFFF"
+    android:background="@drawable/report_item_background">
+
+    <!-- Report title (e.g., "Problem • #ABC123") -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#000000"
+        android:text="Πρόβλημα • #ABC123"/>
+
+    <!-- Subtitle / secondary info: address or description; up to 3 lines -->
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:textColor="#000000"
+        android:text="Περιγραφή προβλήματος..."/>
+
+</LinearLayout>

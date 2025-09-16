@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Login screen layout.
+
+  Structure:
+  - Root vertical LinearLayout with:
+    1) ScrollView (main content)
+       - Logo + title
+       - "Welcome back" header with dividers
+       - Email EditText
+       - Password field with eye toggle
+       - "Remember me" + "Forgot password" row
+       - Login button
+    2) Bottom section (social login placeholders + sign up redirect)
+
+  Notes:
+  - Uses custom fonts via @font resources where referenced.
+  - Password field uses an inner LinearLayout to host the EditText and the eye ImageButton.
+  - Social buttons are placeholders (no click handlers here).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F8F8">
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_horizontal">
+
+            <!-- Logo and Title -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/main_logo"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/logo"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fix_street"
+                    android:textSize="24sp"
+                    android:textColor="#000000"
+                    android:fontFamily="@font/ibm_plex_mono_bold" />
+            </LinearLayout>
+
+            <!-- Welcome Header with dividers -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="16dp">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#666666" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/welcome_back"
+                    android:textSize="25sp"
+                    android:textColor="#666666"
+                    android:textStyle="bold"
+                    android:layout_marginHorizontal="8dp"
+                    android:fontFamily="@font/italianaregular" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="#666666" />
+            </LinearLayout>
+
+            <!-- Email input -->
+            <EditText
+                android:id="@+id/emailEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:maxWidth="488dp"
+                android:hint="@string/e_mail"
+                android:inputType="textEmailAddress"
+                android:autofillHints="emailAddress"
+                android:layout_marginTop="40dp"
+                android:padding="12dp"
+                android:background="@drawable/rounded_edittext"
+                android:textColor="#444444"
+                android:textColorHint="#444444"
+                android:fontFamily="sans-serif" />
+
+            <!-- Password row: EditText + eye toggle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="30dp"
+                android:maxWidth="488dp"
+                android:orientation="horizontal"
+                android:background="@drawable/rounded_edittext"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/passwordEditText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/password_hint"
+                    android:autofillHints="password"
+                    android:inputType="textPassword"
+                    android:padding="12dp"
+                    android:textColor="#444444"
+                    android:textColorHint="#444444"
+                    android:fontFamily="sans-serif"
+                    android:background="@android:color/transparent" />
+
+                <ImageButton
+                    android:id="@+id/togglePasswordVisibility"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_eye"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="@string/show_password"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="true"
+                    android:focusable="true"
+                    android:clickable="true" />
+            </LinearLayout>
+
+            <!-- Remember me + Forgot password -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:gravity="center_vertical">
+
+                <CheckBox
+                    android:id="@+id/rememberCheckBox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/remember_me"
+                    android:textColor="#444"
+                    android:minHeight="48dp"
+                    android:fontFamily="sans-serif" />
+
+                <!-- Spacer -->
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/forgotPasswordText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/forgot_password"
+                    android:textColor="#000000"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/italianaregular"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Login Button -->
+            <Button
+                android:id="@+id/loginSubmitButton"
+                android:layout_width="180dp"
+                android:layout_height="wrap_content"
+                android:text="@string/login"
+                android:layout_marginTop="20dp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#000000"
+                android:minHeight="48dp"
+                android:textSize="20sp"
+                android:fontFamily="sans-serif"
+                android:padding="15dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom section: social login placeholders + sign-up redirect -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:gravity="center">
+
+        <!-- Divider with centered label -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#AAAAAA" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_with"
+                android:textStyle="bold"
+                android:textColor="#444"
+                android:textSize="16sp"
+                android:layout_marginHorizontal="12dp"
+                android:fontFamily="@font/italianaregular" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#AAAAAA" />
+        </LinearLayout>
+
+        <!-- Social login buttons (placeholders) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="18dp"
+            android:gravity="center">
+
+            <Button
+                android:layout_width="140dp"
+                android:layout_height="wrap_content"
+                android:text="@string/facebook"
+                android:textColor="#000000"
+                android:backgroundTint="#99CCFF"
+                android:minHeight="48dp"
+                android:paddingVertical="12dp"
+                android:textSize="16sp"
+                android:layout_marginEnd="12dp"
+                style="?android:attr/buttonBarButtonStyle" />
+
+            <Button
+                android:layout_width="140dp"
+                android:layout_height="wrap_content"
+                android:text="@string/google"
+                android:textColor="#000000"
+                android:backgroundTint="#99CCFF"
+                android:minHeight="48dp"
+                android:paddingVertical="12dp"
+                android:textSize="16sp"
+                style="?android:attr/buttonBarButtonStyle" />
+        </LinearLayout>
+
+        <!-- Sign up redirect text -->
+        <TextView
+            android:id="@+id/signUpTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/don_t_have_an_account_sign_up"
+            android:textStyle="italic"
+            android:textColor="#555555"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:fontFamily="sans-serif" />
+    </LinearLayout>
+</LinearLayout>

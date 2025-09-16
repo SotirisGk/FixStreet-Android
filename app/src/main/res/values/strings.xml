@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">FixStreet</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="login">Login</string>
+    <string name="password_hint">Password</string>
+    <string name="logo">Logo</string>
+    <string name="welcome_to_fix_street">Welcome to\nFixStreet</string>
+    <string name="create_an_account">Create an Account</string>
+    <string name="fix_street">FixStreet</string>
+    <string name="submit_new_report">Submit New Report</string>
+    <string name="describe_the_issue">Describe the Issue</string>
+    <string name="enter_description_here">Enter description here</string>
+    <string name="type_of_problem">Type of Problem</string>
+    <string name="enter_type_of_problem">Enter type of problem</string>
+    <string name="upload_images">Upload Images</string>
+    <string name="upload_here">+Upload here</string>
+    <string name="use_current_location">Use Current Location</string>
+    <string name="submit_report">Submit Report</string>
+    <string name="get_started">Get Started</string>
+    <string name="full_name">Full Name</string>
+    <string name="e_mail">E-mail</string>
+    <string name="i_agree_to_the_processing_of_personal_data">I agree to the processing of Personal data</string>
+    <string name="sign_up_with">Sign up with</string>
+    <string name="facebook">Facebook</string>
+    <string name="google">Google</string>
+    <string name="already_have_an_account_login">Already have an account? Login</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="don_t_have_an_account_sign_up">Don\'t have an account? Sign up</string>
+    <string name="submitted_reports">Submitted Reports</string>
+    <string name="report_001">Report #001</string>
+    <string name="issue_title_of_report">Issue: Title of Report</string>
+    <string name="pending">PENDING</string>
+    <string name="view_details">View Details</string>
+    <string name="report_002">Report #002</string>
+    <string name="resolved">RESOLVED</string>
+    <string name="report_003">Report #003</string>
+    <string name="back_button">Back</string>
+    <string name="menu">menu</string>
+    <string name="hello_username">Hello Username!</string>
+    <string name="nearby_issues">Nearby Ιssues:</string>
+    <string name="new_report">New Report</string>
+    <string name="view_reports">View Reports</string>
+    <string name="view_details_for_report_001">View details for Report 001</string>
+    <string name="view_details_for_report_002">View details for Report 002</string>
+    <string name="view_details_for_report_003">View details for Report 003</string>
+    <string name="login_with">Login with</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="name_length">❌ Τουλάχιστον 8 χαρακτήρες</string>
+    <string name="uppercase">❌ Ένα κεφαλαίο γράμμα</string>
+    <string name="number">❌ Έναν αριθμό</string>
+    <string name="special_character">❌ Έναν ειδικό χαρακτήρα (π.χ. @, #, $, !)</string>
+    <string name="show_password">Show Password</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="confirm">Confirm</string>
+    <string name="default_web_client_id">667051461596-scq1pdu5ubmbrn3lsmi0rdpm4cuk811s.apps.googleusercontent.com</string>
+    <string name="username">Username</string>
+    <string name="_4_20">❌ 4-20 χαρακτήρες</string>
+    <string name="username_characters">❌ Επιτρεπόμενοι χαρακτήρες: γράμματα, αριθμοί, τελεία, παύλα, _</string>
+    <string name="no_double">❌ Όχι διπλοί ειδικοί χαρακτήρες ή στην αρχή/τέλος</string>
+    <string name="type_problem">Πληκτρολόγησε το πρόβλημα</string>
+    <string name="camera_icon">Camera icon</string>
+    <string-array name="problem_types">
+        <item>Χαλασμένο φανάρι</item>
+        <item>Λακκούβα στο δρόμο</item>
+        <item>Κατεστραμμένο πεζοδρόμιο</item>
+        <item>Καμμένη λάμπα</item>
+        <item>Άλλο</item>
+    </string-array>
+    <string name="report_title">%1$s • #%2$s</string>
+    <string name="issue_fallback">Issue</string>
+    <string name="no_description">(no description)</string>
+    <string name="detail_title">%1$s • #%2$s</string>
+    <string name="detail_coords">Lat: %1$.5f, Lng: %2$.5f</string>
+    <string name="detail_no_description">(χωρίς περιγραφή)</string>
+    <string name="detail_open_map">Άνοιγμα στον χάρτη</string>
+    <string name="detail_time">%1$s</string>
+    <string name="address_loading">address</string>
+    <string name="address_not_available">Μη διαθέσιμη</string>
+    <string name="share">Κοινοποίηση</string>
+    <string name="share_via">Κοινοποίηση μέσω…</string>
+    <string name="share_subject">FixStreet: Αναφορά #%1$s</string>
+    <string name="severity_label">Σοβαρότητα</string>
+    <string name="severity_low">Χαμηλή</string>
+    <string name="severity_medium">Μεσαία</string>
+    <string name="severity_high">Υψηλή</string>
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="theme">Θέμα εμφάνισης</string>
+    <string name="system_theme">Σύστημα</string>
+    <string name="light_theme">Φωτεινό</string>
+    <string name="dark_theme">Σκουρό</string>
+    <string name="low_severe">Χαμηλή</string>
+    <string name="medium_severe">Μεσαία</string>
+    <string name="high_severe">Υψηλή</string>
+    <string name="default_severe">Προεπιλεγμένη σοβαρότητα</string>
+    <string name="account">Λογαριασμός</string>
+    <string name="name_change">Αλλαγή ονόματος</string>
+    <string name="password_change">Αλλαγή κωδικού</string>
+    <string name="logout">Αποσύνδεση</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="severity">Σοβαρότητα</string>
+    <string name="theme_title">Θέμα</string>
+    <string name="back">back</string>
+    <string name="my_reports">My Reports</string>
+    <string name="no_reports_yet">Καμία Αναφορά Ακόμη</string>
+    <string name="address">address_string</string>
+    <string name="time">time_string</string>
+    <string name="image_section">image_section</string>
+
+
+</resources>

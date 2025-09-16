@@ -1,0 +1,72 @@
+# Version catalog for dependencies and plugins
+# Sections:
+# [versions]  -> central version pins
+# [libraries] -> module coordinates referencing versions above
+# [plugins]   -> Gradle plugins and their versions
+
+[versions]
+# Tooling
+agp = "8.7.0"          # Android Gradle Plugin
+kotlin = "1.9.24"      # Kotlin plugin
+
+# AndroidX / UI
+coreKtx = "1.13.1"
+appcompat = "1.6.1"
+material = "1.10.0"
+activity = "1.9.2"
+constraintlayout = "2.1.4"
+
+# Test
+junit = "4.13.2"
+junitVersion = "1.2.1"    # androidx.test.ext:junit
+espressoCore = "3.6.1"
+
+# Firebase / Google
+firebase-firestore = "24.10.3"
+firebase-storage = "20.3.0"
+firebase-auth = "22.3.1"
+google-auth = "20.7.0"       # play-services-auth
+playServicesLocation = "21.0.1"
+# Maps is declared inline under [libraries] with a fixed version (not via this table)
+
+# Third-party
+glide = "4.16.0"
+
+# Jetpack DataStore & Coroutines
+datastore = "1.1.1"
+coroutines = "1.8.1"
+
+[libraries]
+# AndroidX core & UI
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+# Testing
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# Google Play Services
+playservicesmaps = "com.google.android.gms:play-services-maps:19.2.0"  # Maps SDK (inline version)
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
+google-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "google-auth" }
+
+# Firebase
+firebase-auth = { module = "com.google.firebase:firebase-auth", version.ref = "firebase-auth" }
+firebase-firestore = { module = "com.google.firebase:firebase-firestore", version.ref = "firebase-firestore" }
+firebase-storage = { module = "com.google.firebase:firebase-storage-ktx", version.ref = "firebase-storage" }
+
+# Third-party libs
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+
+# Jetpack DataStore & Coroutines
+datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+
+[plugins]
+# Gradle plugins resolved via version catalog
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

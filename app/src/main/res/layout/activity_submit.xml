@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Submit Report screen layout.
+
+  Structure (RelativeLayout):
+  - Header bar (logo, centered title, back icon) + divider.
+  - ScrollView body with:
+      * Problem type (AutoCompleteTextView) + optional "Other" text field
+      * Description multiline input
+      * Severity RadioGroup (Low / Medium / High)
+      * Image picker area (tap to choose/take photo)
+      * "Use current location" button
+      * "Submit report" button
+
+  Notes:
+  - Uses theme-aware Material colors where possible.
+  - Image picker uses a FrameLayout with a placeholder camera icon centered.
+  - The "Other type" field stays GONE until user picks "Other".
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Header Bar -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="?attr/colorSurface"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <!-- App logo -->
+        <ImageView
+            android:id="@+id/logoImage"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/main_logo"
+            android:contentDescription="@string/logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Screen title -->
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/submit_new_report"
+            android:textSize="18sp"
+            android:fontFamily="@font/ibmplexmono"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintStart_toEndOf="@id/logoImage"
+            app:layout_constraintEnd_toStartOf="@id/backIcon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Back icon -->
+        <ImageButton
+            android:id="@+id/backIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back_"
+            app:tint="?attr/colorOnSurface"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Divider under header -->
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/headerBar"
+        android:background="?attr/colorOutlineVariant" />
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:id="@+id/contentScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/headerDivider"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/submitContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Problem type label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/type_of_problem"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Problem type dropdown (AutoCompleteTextView) -->
+            <AutoCompleteTextView
+                android:id="@+id/problemTypeAutoComplete"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/enter_type_of_problem"
+                android:background="@drawable/rounded_edittext"
+                android:padding="12dp"
+                android:textColor="@color/input_text"
+                android:textColorHint="@color/input_hint"
+                android:inputType="text"
+                android:maxWidth="488dp"
+                android:minWidth="300dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Description label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/describe_the_issue"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Multiline description input -->
+            <EditText
+                android:id="@+id/descriptionEditText"
+                android:layout_width="wrap_content"
+                android:layout_height="100dp"
+                android:hint="@string/enter_description_here"
+                android:background="@drawable/rounded_edittext"
+                android:padding="12dp"
+                android:gravity="top"
+                android:textColor="@color/input_text"
+                android:textColorHint="@color/input_hint"
+                android:inputType="textMultiLine"
+                android:autofillHints="none"
+                android:maxWidth="488dp"
+                android:minWidth="300dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Severity label -->
+            <TextView
+                android:id="@+id/labelSeverity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/severity_label"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"/>
+
+            <!-- Severity options -->
+            <RadioGroup
+                android:id="@+id/rgSeverity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_horizontal">
+
+                <!-- Low -->
+                <RadioButton
+                    android:id="@+id/rbLow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/severity_low"
+                    android:textColor="@color/severity_low"
+                    app:buttonTint="@color/severity_low" />
+
+                <!-- Medium -->
+                <RadioButton
+                    android:id="@+id/rbMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/severity_medium"
+                    android:textColor="@color/severity_medium"
+                    app:buttonTint="@color/severity_medium"/>
+
+                <!-- High -->
+                <RadioButton
+                    android:id="@+id/rbHigh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/severity_high"
+                    android:textColor="@color/severity_high"
+                    app:buttonTint="@color/severity_high"/>
+            </RadioGroup>
+
+            <!-- Optional "Other type" input; shown only when user selects "Other" -->
+            <EditText
+                android:id="@+id/otherTypeEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/type_problem"
+                android:background="@drawable/rounded_edittext"
+                android:padding="12dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textColorHint="#888888"
+                android:inputType="text"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp"
+                android:autofillHints="none"/>
+
+            <!-- Image picker label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/upload_images"
+                android:textSize="16sp"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Image picker area (tap to capture/select) -->
+            <FrameLayout
+                android:layout_width="300dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/rounded_edittext">
+
+                <ImageView
+                    android:id="@+id/uploadImageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/upload_images"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Centered camera icon; hidden once an image is shown -->
+                <ImageView
+                    android:id="@+id/cameraIcon"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_camera"
+                    android:contentDescription="@string/camera_icon" />
+            </FrameLayout>
+
+            <!-- Use current location -->
+            <Button
+                android:id="@+id/useLocationButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:backgroundTint="?attr/colorSecondaryContainer"
+                android:text="@string/use_current_location"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                android:maxWidth="320dp"
+                android:minWidth="200dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Submit report -->
+            <Button
+                android:id="@+id/submitReportButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:backgroundTint="?attr/colorPrimary"
+                android:text="@string/submit_report"
+                android:textColor="?attr/colorOnPrimary"
+                android:maxWidth="320dp"
+                android:minWidth="200dp"
+                android:layout_gravity="center" />
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

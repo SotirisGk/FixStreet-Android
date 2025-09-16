@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Welcome screen layout.
+
+  Visual concept:
+  - Grey background with stacked white "road dashes" vertically centered to evoke a road.
+  - Centered logo and welcome title.
+  - Two primary actions anchored near the bottom: Login and Create Account.
+
+  Notes:
+  - The road dashes are simple View elements positioned via fixed top margins.
+  - Buttons are centered horizontally and stacked with spacing.
+-->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EFEFEF">
+
+    <!-- Road dash 1 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp" />
+
+    <!-- Road dash 2 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="150dp" />
+
+    <!-- Road dash 3 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="250dp" />
+
+    <!-- Road dash 4 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="350dp" />
+
+    <!-- Road dash 5 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="450dp" />
+
+    <!-- Road dash 6 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="550dp" />
+
+    <!-- Road dash 7 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="650dp" />
+
+    <!-- Road dash 8 -->
+    <View
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:background="#FFFFFF"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="750dp" />
+
+    <!-- Road dash 9 -->
+    <View
+        android:id="@+id/view"
+        android:layout_width="20dp"
+        android:layout_height="50dp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="850dp"
+        android:background="#FFFFFF" />
+
+    <!-- App logo centered near the top -->
+    <ImageView
+        android:id="@+id/logoImage"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="200dp"
+        android:layout_centerHorizontal="true"
+        android:src="@drawable/main_logo"
+        android:contentDescription="@string/logo" />
+
+    <!-- Welcome title under the logo -->
+    <TextView
+        android:id="@+id/welcomeText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/logoImage"
+        android:layout_centerHorizontal="true"
+        android:text="@string/welcome_to_fix_street"
+        android:textColor="#000000"
+        android:textAlignment="center"
+        android:textSize="30sp"
+        android:layout_marginTop="25dp"
+        android:fontFamily="@font/gloock" />
+
+    <!-- Primary action: Login -->
+    <Button
+        android:id="@+id/loginButton"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="100dp"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="#000000"
+        android:text="@string/login"
+        android:textColor="#FFFFFF"
+        android:padding="15dp" />
+
+    <!-- Secondary action: Create Account -->
+    <Button
+        android:id="@+id/createAccountButton"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="40dp"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="@color/white"
+        android:text="@string/create_an_account"
+        android:textColor="#000000"
+        android:padding="15dp" />
+
+</RelativeLayout>
