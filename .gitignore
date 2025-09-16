@@ -32,3 +32,8 @@ signing.properties
 # Firebase / Google
 # Αν δεν θέλεις public το google-services.json, αγνόησέ το:
 # app/google-services.json
+
+# Secrets (do not commit)
+app/google-services.json
+app/src/**/google-services.json
+app/src/main/res/values/secrets.xml
