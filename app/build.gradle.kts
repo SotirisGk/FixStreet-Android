@@ -1,6 +1,7 @@
 // Module-level Gradle build file (app module)
 // - Kotlin DSL syntax (build.gradle.kts)
 // - Uses version catalogs (libs.*) for dependency and plugin coordinates
+import java.util.Properties
 
 plugins {
     // Android application plugin (from version catalog)
@@ -32,6 +33,17 @@ android {
 
         // Instrumentation test runner
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Φόρτωσε το MAPS_API_KEY από το local.properties
+        val props = Properties()
+        val lp = rootProject.file("local.properties")
+        if (lp.exists()) {
+            lp.inputStream().use { props.load(it) }
+        }
+        val mapsKey = props.getProperty("MAPS_API_KEY", "")
+
+        // Πέρασέ το ως manifest placeholder
+        manifestPlaceholders["MAPS_API_KEY"] = mapsKey
     }
 
     buildTypes {

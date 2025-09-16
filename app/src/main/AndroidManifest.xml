@@ -35,7 +35,7 @@
              NOTE: avoid committing real keys to public repos. Consider moving to @string/google_maps_key. -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyAW8jekOQUFLd4o2mh8_4HdVAtgPydC0o8" />
+            android:value="${MAPS_API_KEY}" />
 
         <!-- FileProvider for sharing files (e.g., camera photos) with other apps via content:// URIs.
              - authorities must match the provider authority used in code.
